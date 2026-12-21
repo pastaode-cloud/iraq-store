@@ -1,0 +1,20 @@
+{
+  "name": "سوگنا - سوق العراق الإلكتروني",
+  "short_name": "سوگنا",
+  "description": "سوق عراقي متعدد التجار للمفرد والجملة والعمولة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./سوگنا.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#d71f2b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
