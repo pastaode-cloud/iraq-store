@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سوگنا</title>
-<meta name="claude:search" content="سوگنا: تطبيق سوق إلكتروني عراقي بواجهتين، واجهة للتاجر يسجل محله ويعرض منتجاته بالمفرد والجملة وبالعمولة (دروب شيبنگ) ويروّج لعروضه ويراسل الزبائن والتجار، وواجهة للزبون يبحث حسب الصنف والمحافظة ويطلب ويراسل. واجهة بالأحمر والأسود والأخضر والأبيض مع صناديق بضاعة ثلاثية الأبعاد تدور. يشبه أسواق متعددة البائعين.">
+<meta name="claude:search" content="سوگنا: سوق إلكتروني عراقي متعدد التجار بواجهات عربية وكردية وإنكليزية وألوان أبيض وأحمر.">
 <meta name="theme-color" content="#d71f2b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -12,9 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#5e5e5e,#a8a8a8);--soft:light-dark(#f2f2f0,#1a1a1a);--line:light-dark(#dededb,#2c2c2c);--card:light-dark(#fff,#151515);--t:#0e7a3c;--td:light-dark(#0b6532,#3ccf7a);--red:#d71f2b;--s:#d71f2b;--sd:light-dark(#141414,#f1f1f1);--r:light-dark(#c01a25,#ff5a63);--ok:light-dark(#1d5fa8,#7ab3f0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root{color-scheme:light;--bg:#fff;--ink:#141414;--mut:#686868;--soft:#f4f4f2;--line:#dededb;--card:#fff;--td:#b3121d;--sd:#141414}
+:root{color-scheme:light;--bg:#fff;--ink:#202020;--mut:#666;--soft:#f7f3f3;--line:#ead9da;--card:#fff;--t:#d71f2b;--td:#b3121d;--red:#d71f2b;--s:#d71f2b;--sd:#202020;--r:#b3121d;--ok:#1d5fa8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -411,6 +410,41 @@ input.in:focus,select.in:focus,textarea.in:focus{outline:2px solid var(--t);bord
 @media(max-width:760px){.chat{grid-template-columns:minmax(0,1fr)}.chat.open .thl{display:none}.chat:not(.open) .conv{display:none}.bk{display:inline-flex}}
 </style>
 
+<style>
+.hnav,.top,.mhead,.hero,footer{background:#fff!important;color:var(--ink)!important}
+.hnav,.top,.mhead{border-bottom:4px solid var(--red)}
+.hnav nav button,.hnav nav button:hover,.hero p,.facts span,.top .btn,.mhead .btn,.top .brand,.mhead .meta{color:var(--ink)!important}
+.hero p{color:var(--mut)!important}
+.kick,.facts div b,.hero .facts div:nth-child(2) b{color:var(--red)!important}
+.facts{border-color:var(--line)}
+.stripe i:nth-child(1),.stripe i:nth-child(3){background:var(--red)}
+.stripe i:nth-child(2),.stripe i:nth-child(4){background:#fff}
+.door.m{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)}
+.door.m .ic,.door.m .go{background:var(--red)!important;color:#fff!important}
+.door.m li svg.i{color:var(--red)}
+.how .m{--hc:var(--red)}
+.door.c{background:var(--red)}
+.way.hot{background:#fff!important;color:var(--ink)!important;border-color:var(--red)}
+.way.hot small{color:var(--mut)}
+.way .wi{background:var(--red)!important}
+.track span:nth-child(4n+1),.track span:nth-child(4n+3){background:var(--red);color:#fff}
+.track span:nth-child(4n+2){background:#fff;color:var(--red);border:1px solid var(--red)}
+.regs div:nth-child(3){border-color:var(--red)}
+.band{background:var(--red)!important;color:#fff}
+.band .btn.dk{background:#fff!important;border-color:#fff!important;color:var(--red)!important}
+footer{border-top:3px solid var(--red);color:var(--mut)!important}
+.btn.dk,.chip[aria-pressed=true]{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.top .btn,.mhead .btn{background:var(--soft)!important;border-color:var(--line)!important}
+.bdg span,.promo.black,.promo.green,.promo.red{background:var(--red)!important;border-color:var(--red)!important}
+.bdg .dr,.st.dr{background:var(--red)!important}
+.k-grn .fc,.k-red .fc{background:var(--red);color:#fff}
+.k-grn .f3,.k-grn .f4,.k-red .f3,.k-red .f4{background:#a9141f}
+.k-grn .f5,.k-red .f5{background:linear-gradient(90deg,#e8434d 42%,#fff 42% 58%,#e8434d 58%)}
+.k-blk .fc{background:#fff;color:var(--red);border-color:var(--red)}
+.k-blk .f3,.k-blk .f4{background:#f1e4e5}
+.k-blk .f5{background:linear-gradient(90deg,#fff 42%,var(--red) 42% 58%,#fff 58%)}
+</style>
+
 <div class="app" id="app" hidden></div>
 <div class="ov" id="sheet" hidden><div class="sh" role="dialog" aria-modal="true"></div></div>
 
@@ -480,7 +514,189 @@ const I18N={
   'مكتمل':'تەواوبوو','ملغي':'هەڵوەشاندراوە','جديد':'نوێ','مؤكَّد':'پشتڕاستکراو','قيد التوصيل':'لە گەیاندندا'
  }
 };
+Object.assign(I18N.en,{
+ 'مثلاً: المنصور':'For example: Al-Mansour','أقرب نقطة دالة':'Nearest landmark',
+ 'دخول واجهة التاجر ←':'Open merchant portal ←','دخول واجهة الزبون ←':'Open customer portal ←',
+ 'ملابس':'Clothing','كهربائيات':'Electronics','حلاقة':'Grooming','موبايلات':'Mobile phones','عطور':'Perfumes','أحذية':'Shoes','عمولة':'Commission',
+ 'سجّل محلك وموقعه على الخريطة':'Register your shop and map location',
+ 'اعرض منتجاتك مفرد وجملة وبالعمولة':'Sell products retail, wholesale and on commission',
+ 'روّج عروضك وراسل الزبائن والتجار':'Promote offers and message customers and merchants',
+ 'دوّر على أي شي بأي محافظة':'Find anything in any governorate',
+ 'قارن الأسعار والعروض والجملة':'Compare prices, offers and wholesale deals',
+ 'اطلب وادفع عند الاستلام':'Order and pay on delivery',
+ 'نينوى، أربيل، السليمانية، دهوك، كركوك، صلاح الدين، حلبجة':'Nineveh, Erbil, Sulaymaniyah, Duhok, Kirkuk, Salah al-Din, Halabja',
+ 'الكرادة، المنصور، الشورجة، الحارثية، الأعظمية، الكاظمية…':'Karrada, Mansour, Shorja, Harthiya, Adhamiyah, Kadhimiya…',
+ 'بابل، كربلاء، النجف، واسط، ديالى، الأنبار، الديوانية':'Babil, Karbala, Najaf, Wasit, Diyala, Anbar, Diwaniyah',
+ 'البصرة، ذي قار، ميسان، المثنى':'Basra, Dhi Qar, Maysan, Muthanna',
+ 'سجّل محلك':'Register your shop','الاسم، الرقم، الإيميل، المحافظة والعنوان.':'Name, phone, email, governorate and address.',
+ 'ضيف منتجاتك':'Add your products','صور، سعر مفرد، سعر جملة، وعمولة المسوّق.':'Photos, retail price, wholesale price and marketer commission.',
+ 'روّج واستلم الطلبات':'Promote and receive orders','إعلان لمحلك، منتجات مميّزة، ومراسلة الزبائن والتجار.':'Promote your shop and products, and message customers and merchants.',
+ 'سجّل بدقيقة':'Sign up in a minute','اسمك ورقمك وعنوان التوصيل.':'Your name, phone and delivery address.',
+ 'دوّر وقارن':'Browse and compare','حسب الصنف والمحافظة والسعر والعروض.':'By category, governorate, price and offers.',
+ 'اطلب وراسل':'Order and message','مفرد أو جملة أو بالعمولة، والدفع عند الاستلام.':'Retail, wholesale or commission, with cash on delivery.',
+ 'معلومات المحل':'Shop details','عدّل معلومات محلك، تنعرض للزبائن مباشرة.':'Edit your shop information; customers see updates right away.',
+ 'سجّل محلك مرة وحدة، وبعدها تدخل لوحة التاجر وتضيف منتجاتك.':'Register your shop once, then add products from your merchant dashboard.',
+ 'اسم المحل':'Shop name','اسم التاجر الكامل':'Merchant full name','المنطقة / الحي':'Area / district',
+ 'العنوان التفصيلي':'Full address','رابط الموقع على خرائط Google (اختياري)':'Google Maps link (optional)',
+ 'أصناف المحل':'Shop categories','طرق البيع':'Sale methods','أوقات الدوام':'Business hours','التوصيل':'Delivery',
+ 'نبذة عن المحل':'About the shop','شعار المحل (اختياري)':'Shop logo (optional)','رفع صورة':'Upload image',
+ 'تسجيل المحل والدخول':'Register shop and continue','حفظ التعديلات':'Save changes',
+ 'تسجيل زبون':'Customer registration','سجّل معلوماتك حتى تكدر تطلب وتراسل التجار.':'Register to place orders and message merchants.',
+ 'الاسم الكامل':'Full name','عنوان التوصيل':'Delivery address','المنطقة':'Area','حسابي':'My account',
+ 'تسجيل والدخول للسوگ':'Register and shop','حفظ':'Save','إلغاء':'Cancel','رجوع':'Back',
+ 'الرئيسية':'Dashboard','منتجاتي':'My products','الطلبات':'Orders','رسائل الزبائن':'Customer messages',
+ 'التجار':'Merchants','الترويج':'Promotions','البيع بالعمولة':'Commission sales','معلومات المحل':'Shop details',
+ 'أضف منتج':'Add product','روّج لمحلك':'Promote your shop','شوف محلك مثل الزبون':'Preview your shop',
+ 'آخر الطلبات':'Recent orders','كل الطلبات':'All orders','منتجاتي':'My products','منتج جديد':'New product',
+ 'الكل':'All','تسوّق':'Shop','المحلات':'Shops','السلة':'Cart','طلباتي':'My orders','الرسائل':'Messages',
+ 'كل الأصناف':'All categories','كل طرق البيع':'All sale methods','مفرد':'Retail','جملة':'Wholesale',
+ 'مفرد وجملة':'Retail and wholesale','الأحدث':'Newest','الأرخص':'Lowest price','الأغلى':'Highest price',
+ 'أكبر خصم':'Biggest discount','العروض بس':'Offers only','كل المحافظات':'All governorates',
+ 'بحث':'Search','دوّر':'Search','السلة فارغة':'Your cart is empty','إتمام الطلب':'Checkout',
+ 'ملاحظة للتاجر':'Note to merchant','إرسال الطلب':'Place order','الدفع عند الاستلام. كل محل يستلم طلبه لحاله.':'Cash on delivery. Each shop receives its own order.',
+ 'مميّز':'Featured','تجريبي':'Demo','مخفي':'Hidden','إظهار':'Show','إخفاء':'Hide','تعديل':'Edit','حذف':'Delete',
+ 'إرسال':'Send','اكتب رسالة…':'Write a message…','اختار محادثة':'Select a conversation',
+ 'بعد ما وصلتك طلبات':'No orders yet','بعد ما طلبت شي':'No orders yet','المحل غير موجود':'Shop not found',
+ 'ماكو محلات بهاي المنطقة بعد':'No shops in this area yet','ماكو نتائج. جرّب كلمة ثانية أو وسّع المنطقة.':'No results. Try another search or a wider area.',
+ 'المحافظة':'Governorate','كل العراق':'All Iraq','صنف واحد على الأقل':'At least one category',
+ 'جديد':'New','مؤكَّد':'Confirmed','قيد التوصيل':'Out for delivery','مكتمل':'Completed','ملغي':'Cancelled',
+ 'حالة الطلب':'Order status','الحالة':'Status','نعم':'Yes','لا':'No','إغلاق':'Close','اختيار اللغة':'Choose language'
+});
+Object.assign(I18N.ku,{
+ 'مثلاً: المنصور':'بۆ نموونە: مەنسوور','أقرب نقطة دالة':'نزیکترین نیشانە',
+ 'محلات حقيقية من كل المحافظات تعرض بضاعتها بالمفرد والجملة وبالعمولة. دوّر، قارن، اطلب، وراسل التاجر مباشرة.':'فرۆشگای ڕاستەقینە لە هەموو پارێزگاکان کاڵاکانیان بە تاک و کۆمەڵە و کۆمیسیۆن پێشکەش دەکەن. بگەڕێ، بەراورد بکە، داواکاری بکە و ڕاستەوخۆ پەیوەندی بە بازاڕگرەوە بکە.',
+ 'دخول واجهة التاجر ←':'بچۆ ژوورەوەی بازاڕگر ←','دخول واجهة الزبون ←':'بچۆ ژوورەوەی کڕیار ←',
+ 'ملابس':'جل‌وبەرگ','كهربائيات':'کارەبا','حلاقة':'جوانکاری','موبايلات':'مۆبایل','عطور':'بۆن','أحذية':'پێڵاو','عمولة':'کۆمیسیۆن',
+ 'سجّل محلك وموقعه على الخريطة':'فرۆشگاکەت و شوێنی لەسەر نەخشە تۆمار بکە',
+ 'اعرض منتجاتك مفرد وجملة وبالعمولة':'کاڵاکانت بە تاک و کۆمەڵە و کۆمیسیۆن بفرۆشە',
+ 'روّج عروضك وراسل الزبائن والتجار':'پێشنیارەکانت بڵاو بکەرەوە و پەیام بۆ کڕیار و بازاڕگران بنێرە',
+ 'دوّر على أي شي بأي محافظة':'لە هەر پارێزگایەکدا بەدوای هەر شتێکدا بگەڕێ',
+ 'قارن الأسعار والعروض والجملة':'نرخ و پێشنیار و فرۆشتنی کۆمەڵە بەراورد بکە',
+ 'اطلب وادفع عند الاستلام':'داواکاری بکە و لە کاتی وەرگرتن پارە بدە',
+ 'نينوى، أربيل، السليمانية، دهوك، كركوك، صلاح الدين، حلبجة':'نەینەوا، هەولێر، سلێمانی، دهۆک، کەرکووک، سەڵاحەدین، هەڵەبجە',
+ 'الكرادة، المنصور، الشورجة، الحارثية، الأعظمية، الكاظمية…':'کەرادە، مەنسوور، شوڕجە، حارسیە، ئەعزەمیە، کازمیە…',
+ 'بابل، كربلاء، النجف، واسط، ديالى، الأنبار، الديوانية':'بابڵ، کەربەلا، نەجەف، واسط، دیالە، ئەنبەر، دیوانیە',
+ 'البصرة، ذي قار، ميسان، المثنى':'بەسرە، زیقار، میسان، موسەننا',
+ 'سجّل محلك':'فرۆشگاکەت تۆمار بکە','الاسم، الرقم، الإيميل، المحافظة والعنوان.':'ناو، ژمارە، ئیمەیڵ، پارێزگا و ناونیشان.',
+ 'ضيف منتجاتك':'کاڵاکانت زیاد بکە','صور، سعر مفرد، سعر جملة، وعمولة المسوّق.':'وێنە، نرخی تاک، نرخی کۆمەڵە و کۆمیسیۆنی بازاڕگەرم.',
+ 'روّج واستلم الطلبات':'پێشنیار بڵاو بکەرەوە و داواکاری وەربگرە','إعلان لمحلك، منتجات مميّزة، ومراسلة الزبائن والتجار.':'ڕیکلامی فرۆشگا و کاڵا و پەیوەندی لەگەڵ کڕیار و بازاڕگران.',
+ 'سجّل بدقيقة':'لە یەک خولەکدا تۆمار بکە','اسمك ورقمك وعنوان التوصيل.':'ناو و ژمارە و ناونیشانی گەیاندن.',
+ 'دوّر وقارن':'بگەڕێ و بەراورد بکە','حسب الصنف والمحافظة والسعر والعروض.':'بەپێی جۆر، پارێزگا، نرخ و پێشنیار.',
+ 'اطلب وراسل':'داواکاری و پەیام','مفرد أو جملة أو بالعمولة، والدفع عند الاستلام.':'تاک یان کۆمەڵە یان کۆمیسیۆن، پارەدان لە کاتی وەرگرتن.',
+ 'معلومات المحل':'زانیاری فرۆشگا','عدّل معلومات محلك، تنعرض للزبائن مباشرة.':'زانیاری فرۆشگاکەت بگۆڕە، ڕاستەوخۆ بۆ کڕیاران پیشان دەدرێت.',
+ 'سجّل محلك مرة وحدة، وبعدها تدخل لوحة التاجر وتضيف منتجاتك.':'فرۆشگاکەت جارێک تۆمار بکە، پاشان لە پەڕەی بازاڕگرەوە کاڵا زیاد بکە.',
+ 'اسم المحل':'ناوی فرۆشگا','اسم التاجر الكامل':'ناوی تەواوی بازاڕگر','المنطقة / الحي':'ناوچە / گەڕەک',
+ 'العنوان التفصيلي':'ناونیشانی ورد','رابط الموقع على خرائط Google (اختياري)':'بەستەری شوێن لە Google Maps (ئارەزوومەندانە)',
+ 'أصناف المحل':'جۆرەکانی فرۆشگا','طرق البيع':'ڕێگەکانی فرۆشتن','أوقات الدوام':'کاتی کار','التوصيل':'گەیاندن',
+ 'نبذة عن المحل':'دەربارەی فرۆشگا','شعار المحل (اختياري)':'لۆگۆی فرۆشگا (ئارەزوومەندانە)','رفع صورة':'بارکردنی وێنە',
+ 'تسجيل المحل والدخول':'تۆمارکردنی فرۆشگا و چوونەژوورەوە','حفظ التعديلات':'پاشەکەوتکردنی گۆڕانکاری',
+ 'تسجيل زبون':'تۆمارکردنی کڕیار','سجّل معلوماتك حتى تكدر تطلب وتراسل التجار.':'زانیاری خۆت تۆمار بکە بۆ داواکاری و پەیام ناردن بۆ بازاڕگران.',
+ 'الاسم الكامل':'ناوی تەواو','عنوان التوصيل':'ناونیشانی گەیاندن','المنطقة':'ناوچە','حسابي':'هەژمارەکەم',
+ 'تسجيل والدخول للسوگ':'تۆمارکردن و چوونە بازاڕ','حفظ':'پاشەکەوتکردن','إلغاء':'هەڵوەشاندنەوە','رجوع':'گەڕانەوە',
+ 'الرئيسية':'سەرەکی','منتجاتي':'کاڵاکانم','الطلبات':'داواکاریەکان','رسائل الزبائن':'پەیامەکانی کڕیار',
+ 'التجار':'بازاڕگران','الترويج':'ڕیکلام','البيع بالعمولة':'فرۆشتنی کۆمیسیۆن','معلومات المحل':'زانیاری فرۆشگا',
+ 'أضف منتج':'کاڵا زیاد بکە','روّج لمحلك':'فرۆشگاکەت ڕیکلام بکە','شوف محلك مثل الزبون':'فرۆشگاکەت وەک کڕیار ببینە',
+ 'آخر الطلبات':'دوایین داواکاریەکان','كل الطلبات':'هەموو داواکاریەکان','منتج جديد':'کاڵای نوێ',
+ 'الكل':'هەموو','تسوّق':'کڕین','المحلات':'فرۆشگاکان','السلة':'سەلە','طلباتي':'داواکاریەکانم','الرسائل':'پەیامەکان',
+ 'كل الأصناف':'هەموو جۆرەکان','كل طرق البيع':'هەموو ڕێگەکانی فرۆشتن','مفرد':'تاک','جملة':'کۆمەڵە',
+ 'مفرد وجملة':'تاک و کۆمەڵە','الأحدث':'نوێترین','الأرخص':'هەرزانترین','الأغلى':'گرانترین',
+ 'أكبر خصم':'گەورەترین داشکاندن','العروض بس':'تەنها پێشنیارەکان','كل المحافظات':'هەموو پارێزگاکان',
+ 'بحث':'گەڕان','دوّر':'گەڕان','السلة فارغة':'سەلە بەتاڵە','إتمام الطلب':'تەواوکردنی داواکاری',
+ 'ملاحظة للتاجر':'تێبینی بۆ بازاڕگر','إرسال الطلب':'ناردنی داواکاری','الدفع عند الاستلام. كل محل يستلم طلبه لحاله.':'پارەدان لە کاتی وەرگرتن. هەر فرۆشگایەک داواکاری خۆی وەردەگرێت.',
+ 'مميّز':'تایبەت','تجريبي':'تاقیکردنەوە','مخفي':'شاراوە','إظهار':'پیشاندان','إخفاء':'شاردنەوە','تعديل':'دەستکاری','حذف':'سڕینەوە',
+ 'إرسال':'ناردن','اكتب رسالة…':'پەیامێک بنووسە…','اختار محادثة':'گفتوگۆیەک هەڵبژێرە',
+ 'بعد ما وصلتك طلبات':'هێشتا داواکاری نیە','بعد ما طلبت شي':'هێشتا داواکاری نەکراوە','المحل غير موجود':'فرۆشگا نەدۆزرایەوە',
+ 'ماكو محلات بهاي المنطقة بعد':'هێشتا فرۆشگا لەم ناوچەیەدا نیە','ماكو نتائج. جرّب كلمة ثانية أو وسّع المنطقة.':'هیچ ئەنجامێک نیە. وشەیەکی تر یان ناوچەیەکی فراوانتر تاقی بکەرەوە.',
+ 'المحافظة':'پارێزگا','صنف واحد على الأقل':'لانیکەم یەک جۆر','مؤكَّد':'پشتڕاستکراو','قيد التوصيل':'لە گەیاندندایە',
+ 'مكتمل':'تەواوبوو','ملغي':'هەڵوەشاوەتەوە','نعم':'بەڵێ','لا':'نەخێر','إغلاق':'داخستن','اختيار اللغة':'زمان هەڵبژێرە'
+});
+Object.assign(I18N.en,{
+ 'ملابس رجالية':'Menswear','ملابس نسائية':'Womenswear','ملابس أطفال':'Kids clothing','أحذية وحقائب':'Shoes and bags',
+ 'كهربائيات وأجهزة منزلية':'Electronics and appliances','موبايلات وإكسسوارات':'Phones and accessories',
+ 'حاسبات وإلكترونيات':'Computers and electronics','أدوات حلاقة وتجميل':'Grooming and beauty',
+ 'عطور ومكياج':'Perfumes and makeup','أثاث ومفروشات':'Furniture and furnishings',
+ 'أدوات منزلية ومطبخ':'Home and kitchen','مواد غذائية':'Groceries','ألعاب أطفال':'Toys',
+ 'رياضة':'Sports','سيارات وقطع غيار':'Cars and spare parts','مواد بناء وعدد':'Building materials and tools',
+ 'قرطاسية ومكتبة':'Stationery and books','ذهب ومجوهرات':'Gold and jewelry','أخرى':'Other',
+ 'البصرة':'Basra','نينوى':'Nineveh','أربيل':'Erbil','السليمانية':'Sulaymaniyah','دهوك':'Duhok',
+ 'كركوك':'Kirkuk','صلاح الدين':'Salah al-Din','حلبجة':'Halabja','ديالى':'Diyala','الأنبار':'Anbar',
+ 'بابل':'Babil','كربلاء':'Karbala','النجف':'Najaf','واسط':'Wasit','الديوانية':'Diwaniyah',
+ 'ذي قار':'Dhi Qar','ميسان':'Maysan','المثنى':'Muthanna','سعر المفرد':'Retail price',
+ 'سعر الجملة':'Wholesale price','أقل كمية للجملة':'Wholesale minimum quantity',
+ 'السعر قبل الخصم (للعروض)':'Price before discount','عمولة المسوّق للقطعة (للبيع بالعمولة)':'Marketer commission per item',
+ 'الكمية المتوفرة':'Available stock','القياسات / الألوان / الموديلات':'Sizes / colors / models','الوصف':'Description',
+ 'صور (لحد 5)':'Photos (up to 5)','معروض للزبائن':'Visible to customers','حفظ المنتج':'Save product',
+ 'إعلان المحل':'Shop promotion','عنوان الإعلان':'Promotion title','التفاصيل':'Details','ينتهي بتاريخ':'End date',
+ 'لون الإعلان':'Promotion color','أحمر':'Red','أخضر':'Green','أسود':'Black','حفظ الإعلان':'Save promotion',
+ 'منتجات مميّزة':'Featured products','نص جاهز للنشر':'Ready-to-share text','نسخ النص':'Copy text',
+ 'اسم المنتج':'Product name','الصنف':'Category','طريقة الشراء':'Purchase method','كمية':'Quantity',
+ 'رقم الزبون':'Customer phone','اسم الزبون':'Customer name','العنوان':'Address','ملاحظة':'Note',
+ 'أضف للسلة':'Add to cart','اسأل التاجر':'Ask the merchant','كل منتجات المحل':'All shop products',
+ 'اتصال':'Call','الموقع على الخريطة':'View on map','موقع المحل على الخريطة':'Shop location on map',
+ 'ابدأ تسوّق':'Start shopping','الكمية':'Quantity','سعر البيع للقطعة':'Selling price per item',
+ 'ماكو منتجات بعد':'No products yet','ماكو طلبات هنا':'No orders here','ماكو تجار بهذا البحث':'No merchants match this search',
+ 'ماكو منتجات بالعمولة هسه':'No commission products right now','ابدأ محادثة':'Start a conversation',
+ 'أنت: ':'You: ','بعد ما راسلك أحد':'No messages yet','اختار تاجر من الدليل تحت وابدأ المحادثة':'Choose a merchant from the directory to start a conversation',
+ 'الاتصال بطيء، البيانات بعدها ما وصلت. خليك شوية…':'Connection is slow; data is still loading. Please wait…',
+ 'وضع المعاينة: البيانات محفوظة على هذا الجهاز بس.':'Preview mode: data is stored on this device only.',
+ 'تجريبي':'Demo','مفرد · جملة':'Retail · wholesale'
+});
+Object.assign(I18N.ku,{
+ 'ملابس رجالية':'جل‌وبەرگی پیاوان','ملابس نسائية':'جل‌وبەرگی ژنان','ملابس أطفال':'جل‌وبەرگی منداڵان','أحذية وحقائب':'پێڵاو و جانتا',
+ 'كهربائيات وأجهزة منزلية':'کارەبا و ئامێری ماڵەوە','موبايلات وإكسسوارات':'مۆبایل و پێداویستی',
+ 'حاسبات وإلكترونيات':'کۆمپیوتەر و ئەلیکترۆنیات','أدوات حلاقة وتجميل':'ئامرازی جوانکاری',
+ 'عطور ومكياج':'بۆن و مەکیاژ','أثاث ومفروشات':'کەلوپەلی ماڵ','أدوات منزلية ومطبخ':'ئامرازی ماڵ و چێشتخانە',
+ 'مواد غذائية':'خۆراک','ألعاب أطفال':'یاری منداڵان','رياضة':'وەرزش','سيارات وقطع غيار':'ئۆتۆمبێل و پارچە',
+ 'مواد بناء وعدد':'کەرەستەی بیناسازی','قرطاسية ومكتبة':'کەلوپەلی قوتابخانە و کتێب','ذهب ومجوهرات':'زێڕ و زیوەر','أخرى':'هیتر',
+ 'البصرة':'بەسرە','نينوى':'نەینەوا','أربيل':'هەولێر','السليمانية':'سلێمانی','دهوك':'دهۆک',
+ 'كركوك':'کەرکووک','صلاح الدين':'سەڵاحەدین','حلبجة':'هەڵەبجە','ديالى':'دیالە','الأنبار':'ئەنبەر',
+ 'بابل':'بابڵ','كربلاء':'کەربەلا','النجف':'نەجەف','واسط':'واسط','الديوانية':'دیوانیە',
+ 'ذي قار':'زیقار','ميسان':'میسان','المثنى':'موسەننا','سعر المفرد':'نرخی تاک',
+ 'سعر الجملة':'نرخی کۆمەڵە','أقل كمية للجملة':'کەمترین بڕی کۆمەڵە',
+ 'السعر قبل الخصم (للعروض)':'نرخ پێش داشکاندن','عمولة المسوّق للقطعة (للبيع بالعمولة)':'کۆمیسیۆنی بازاڕگەرم بۆ هەر دانە',
+ 'الكمية المتوفرة':'بڕی بەردەست','القياسات / الألوان / الموديلات':'قەبارە / ڕەنگ / مۆدێل','الوصف':'وەسف',
+ 'صور (لحد 5)':'وێنە (تا ٥ دانە)','معروض للزبائن':'بۆ کڕیاران پیشان بدرێت','حفظ المنتج':'پاشەکەوتکردنی کاڵا',
+ 'إعلان المحل':'ڕیکلامی فرۆشگا','عنوان الإعلان':'ناونیشانی ڕیکلام','التفاصيل':'وردەکاری','ينتهي بتاريخ':'بەرواری کۆتایی',
+ 'لون الإعلان':'ڕەنگی ڕیکلام','أحمر':'سوور','أخضر':'سەوز','أسود':'ڕەش','حفظ الإعلان':'پاشەکەوتکردنی ڕیکلام',
+ 'منتجات مميّزة':'کاڵای تایبەت','نص جاهز للنشر':'دەقی ئامادە بۆ بڵاوکردنەوە','نسخ النص':'کۆپیکردنی دەق',
+ 'اسم المنتج':'ناوی کاڵا','الصنف':'جۆر','طريقة الشراء':'ڕێگەی کڕین','كمية':'بڕ',
+ 'رقم الزبون':'ژمارەی کڕیار','اسم الزبون':'ناوی کڕیار','العنوان':'ناونیشان','ملاحظة':'تێبینی',
+ 'اسأل التاجر':'پرسیار لە بازاڕگر بکە','كل منتجات المحل':'هەموو کاڵاکانی فرۆشگا',
+ 'اتصال':'پەیوەندی','الموقع على الخريطة':'شوێن لەسەر نەخشە','موقع المحل على الخريطة':'شوێنی فرۆشگا لەسەر نەخشە',
+ 'ابدأ تسوّق':'دەست بە کڕین بکە','ماكو منتجات بعد':'هێشتا کاڵا نیە','ماكو طلبات هنا':'لێرە داواکاری نیە',
+ 'ماكو تجار بهذا البحث':'هیچ بازاڕگرێک لەم گەڕانەدا نیە','ماكو منتجات بالعمولة هسه':'ئێستا کاڵای کۆمیسیۆن نیە',
+ 'ابدأ محادثة':'دەست بە گفتوگۆ بکە','بعد ما راسلك أحد':'هێشتا کەس پەیامی بۆ نەناردوویت',
+ 'الاتصال بطيء، البيانات بعدها ما وصلت. خليك شوية…':'پەیوەندی خاوە؛ تکایە چاوەڕێ بکە.',
+ 'وضع المعاينة: البيانات محفوظة على هذا الجهاز بس.':'دۆخی پێشبینین: زانیاری تەنها لەم ئامێرەدا پاشەکەوت دەکرێت.',
+ 'تجريبي':'تاقیکردنەوە'
+});
+Object.assign(I18N.en,{
+ 'وضع المعاينة: البيانات محفوظة على هذا الجهاز بس. افتح التطبيق من رابطه بـ Claude حتى يشوف كل التجار والزبائن نفس البيانات.':'Preview mode: data is stored on this device only. Open the app through its Claude link to share data across merchants and customers.',
+ 'اختر المحافظة':'Choose a governorate',
+ 'إذا ما حطيت رابط، نفتح الخريطة على العنوان المكتوب.':'If you do not provide a link, the map will use the address you entered.',
+ 'تكدر تختار أكثر من طريقة: مفرد وجملة سوية، وتضيف البيع بالعمولة إذا تقبل مسوّقين يبيعون بضاعتك.':'Choose multiple methods: retail and wholesale together, and commission if you accept marketers for your products.',
+ 'مثلاً: أزياء الرافدين':'For example: Al-Rafidain Fashion','مثلاً: الكرادة داخل':'For example: Karrada Dakhil',
+ 'الشارع، أقرب نقطة دالة، رقم المحل':'Street, nearest landmark, shop number',
+ 'مثلاً: 9 الصبح – 10 بالليل':'For example: 9 AM – 10 PM',
+ 'مثلاً: توصيل لكل بغداد 5,000':'For example: delivery across Baghdad for 5,000',
+ 'شنو تبيع، شنو يميزك…':'What do you sell, and what makes your shop special?',
+ 'لازم تبدأ بـ https://':'Must start with https://','خريطة':'Map',
+ 'تقدر تختار أكثر من طريقة':'You can choose more than one sale method'
+});
+Object.assign(I18N.ku,{
+ 'وضع المعاينة: البيانات محفوظة على هذا الجهاز بس. افتح التطبيق من رابطه بـ Claude حتى يشوف كل التجار والزبائن نفس البيانات.':'دۆخی پێشبینین: زانیاری تەنها لەم ئامێرەدا پاشەکەوت دەکرێت. بۆ هاوبەشکردنی زانیاری، لە ڕێگەی بەستەری Claude بیکەرەوە.',
+ 'اختر المحافظة':'پارێزگایەک هەڵبژێرە',
+ 'إذا ما حطيت رابط، نفتح الخريطة على العنوان المكتوب.':'ئەگەر بەستەر دانەنێیت، نەخشە ناونیشانی نووسراو بەکاردەهێنێت.',
+ 'تكدر تختار أكثر من طريقة: مفرد وجملة سوية، وتضيف البيع بالعمولة إذا تقبل مسوّقين يبيعون بضاعتك.':'دەتوانیت چەند ڕێگەیەک هەڵبژێریت: تاک و کۆمەڵە پێکەوە، یان کۆمیسیۆن ئەگەر بازاڕگەرم وەردەگریت.',
+ 'مثلاً: أزياء الرافدين':'بۆ نموونە: جل‌وبەرگی ڕافیدەین','مثلاً: الكرادة داخل':'بۆ نموونە: کەرادەی ناوەوە',
+ 'الشارع، أقرب نقطة دالة، رقم المحل':'شەقام، نزیکترین نیشانە، ژمارەی فرۆشگا',
+ 'مثلاً: 9 الصبح – 10 بالليل':'بۆ نموونە: ٩ی بەیانی تا ١٠ی شەو',
+ 'مثلاً: توصيل لكل بغداد 5,000':'بۆ نموونە: گەیاندن بۆ هەموو بەغدا ٥٠٠٠',
+ 'شنو تبيع، شنو يميزك…':'چی دەفرۆشیت و چی فرۆشگاکەت جیاواز دەکاتەوە؟',
+ 'لازم تبدأ بـ https://':'دەبێت بە https:// دەست پێ بکات','خريطة':'نەخشە'
+});
 let LANG=localStorage.getItem('sougna_lang')||'ar';
+const originalText=new WeakMap();
 const tr=(text)=>{
  if(LANG==='ar')return text;
  const clean=String(text||'').trim();
@@ -492,15 +708,32 @@ function applyLanguage(){
  document.title=LANG==='en'?'Sougna':LANG==='ku'?'سوگنا':'سوگنا';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
   if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-  if(n.parentElement&&(n.parentElement.closest('script,style,option,select')||n.parentElement.dataset.i18nSkip))return NodeFilter.FILTER_REJECT;
+  if(n.parentElement&&(n.parentElement.closest('script,style,.js-lang,[data-i18n-skip]')))return NodeFilter.FILTER_REJECT;
   return NodeFilter.FILTER_ACCEPT;
  }});
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(n=>{const c=n.nodeValue.trim();const v=tr(c);if(v!==c)n.nodeValue=n.nodeValue.replace(c,v)});
- $$('input[placeholder],textarea[placeholder]').forEach(el=>{el.dataset.originalPlaceholder ||= el.getAttribute('placeholder')||'';el.setAttribute('placeholder',tr(el.dataset.originalPlaceholder))});
+ nodes.forEach(n=>{
+  if(!originalText.has(n))originalText.set(n,n.nodeValue);
+  const source=originalText.get(n),clean=source.trim(),translated=tr(clean);
+  n.nodeValue=source.replace(clean,translated);
+ });
+ $$('[placeholder],[aria-label],[title]').forEach(el=>{
+  ['placeholder','aria-label','title'].forEach(attr=>{
+   if(!el.hasAttribute(attr))return;
+   const key='i18n'+attr.replace(/(^|-)([a-z])/g,(_,__,c)=>c.toUpperCase());
+   if(!el.dataset[key])el.dataset[key]=el.getAttribute(attr);
+   el.setAttribute(attr,tr(el.dataset[key]));
+  });
+ });
  $$('.js-lang').forEach(s=>s.value=LANG);
 }
-document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('js-lang')){LANG=e.target.value;localStorage.setItem('sougna_lang',LANG);location.reload()}});
+document.addEventListener('change',e=>{
+ if(e.target.classList&&e.target.classList.contains('js-lang')){
+  LANG=e.target.value;
+  localStorage.setItem('sougna_lang',LANG);
+  applyLanguage();
+ }
+});
 const clone=o=>JSON.parse(JSON.stringify(o??null));
 const num=v=>{const n=+String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،\s]/g,'');return isFinite(n)&&n>0?n:0};
 const fmt=n=>new Intl.NumberFormat('en-US').format(Math.round(+n||0))+' د.ع';
@@ -567,7 +800,7 @@ const CATS=[
 ['food','مواد غذائية','basket'],['toys','ألعاب أطفال','blocks'],['sport','رياضة','ball'],['cars','سيارات وقطع غيار','car'],
 ['build','مواد بناء وعدد','tool'],['school','قرطاسية ومكتبة','pen'],['gold','ذهب ومجوهرات','ring'],['other','أخرى','box']
 ].map(([k,n,i])=>({k,n,i}));
-const CC=['#0e7a3c','#c81e2a','#1d1d1d','#0a5c2d','#9b1620','#333333','#17924c','#b0242e','#262626','#0d6b35'];
+const CC=['#d71f2b','#b3121d','#8f0e17','#e3444d','#a9141f','#c42a34','#781019','#de5660','#a01b25','#c63842'];
 const catOf=k=>CATS.find(c=>c.k===k)||CATS[CATS.length-1];
 const REG={n:'الشمال',b:'بغداد',c:'الوسط والفرات',s:'الجنوب'};
 const PROV=[['بغداد','b'],['البصرة','s'],['نينوى','n'],['أربيل','n'],['السليمانية','n'],['دهوك','n'],['كركوك','n'],['صلاح الدين','n'],['حلبجة','n'],['ديالى','c'],['الأنبار','c'],['بابل','c'],['كربلاء','c'],['النجف','c'],['واسط','c'],['الديوانية','c'],['ذي قار','s'],['ميسان','s'],['المثنى','s']];
@@ -585,7 +818,7 @@ const promoOn=s=>!!(s&&s.promo&&s.promo.on&&s.promo.title&&(!s.promo.until||s.pr
 /* 3D parcel stack */
 {const B=[[-.55,0,-.55,'red','shirt','ملابس'],[.55,0,-.55,'blk','plug','كهربائيات'],[-.55,0,.55,'wht','razor','حلاقة'],[.55,0,.55,'grn','phone','موبايلات'],[-.55,-1.02,0,'grn','bottle','عطور'],[.55,-1.02,0,'wht','shoe','أحذية'],[0,-2.04,0,'red','box','جملة']];
  const face=(n,i,t)=>`<div class="fc ${n}">${ico(i)}${t?`<span>${t}</span>`:''}</div>`;
- const tags=[['-30%','#d71f2b','#fff','top:10%;left:6%'],['جملة','#fff','#0b0b0b','top:26%;right:4%'],['عمولة','#0e7a3c','#fff','top:66%;left:2%'],['مفرد','#0b0b0b','#fff','top:76%;right:8%']];
+ const tags=[['-30%','#d71f2b','#fff','top:10%;left:6%'],['جملة','#fff','#b3121d','top:26%;right:4%'],['عمولة','#d71f2b','#fff','top:66%;left:2%'],['مفرد','#fff','#b3121d','top:76%;right:8%']];
  $('#spin').innerHTML=B.map(([x,y,z,k,i,t],n)=>`<div class="pos" style="--x:${x};--y:${y};--z:${z}"><div class="cube k-${k}" style="--d:${-n*.7}s">${face('f1',i,t)}${face('f2',i,t)}${face('f3',i)}${face('f4',i)}<div class="fc f5"></div><div class="fc f6"></div></div></div>`).join('')
   ;$('#scene').insertAdjacentHTML('beforeend',tags.map(([t,bg,fg,pos])=>`<div class="tagc" style="${pos};background:${bg};color:${fg};border:1px solid #3a3a3a">${t}</div>`).join(''));
  const sc=$('#scene'),rig=$('#rig');
