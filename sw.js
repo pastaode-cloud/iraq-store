@@ -1,5 +1,15 @@
-const CACHE = 'sougna-v1';
-const ASSETS = ['./', './سوگنا.html', './manifest.json', './icon.svg'];
+const CACHE = 'sougna-v2';
+const ASSETS = [
+  './',
+  './سوگنا.html',
+  './manifest.json',
+  './icon.svg',
+  './assets/shirt.jpg',
+  './assets/headphones.jpg',
+  './assets/perfume.jpg',
+  './assets/sneakers.jpg',
+  './assets/smartphone.jpg'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
