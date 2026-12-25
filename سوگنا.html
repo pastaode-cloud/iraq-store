@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#d71f2b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+(function(){try{const saved=localStorage.getItem('sougna_theme');const theme=saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme}catch{document.documentElement.dataset.theme='light'}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@700;800&display=swap" rel="stylesheet">
@@ -15,6 +18,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#5e5e5e,#a8a8a8);--soft:light-dark(#f2f2f0,#1a1a1a);--line:light-dark(#dededb,#2c2c2c);--card:light-dark(#fff,#151515);--t:#0e7a3c;--td:light-dark(#0b6532,#3ccf7a);--red:#d71f2b;--s:#d71f2b;--sd:light-dark(#141414,#f1f1f1);--r:light-dark(#c01a25,#ff5a63);--ok:light-dark(#1d5fa8,#7ab3f0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root{color-scheme:light;--bg:#fff;--ink:#141414;--mut:#686868;--soft:#f4f4f2;--line:#dededb;--card:#fff;--td:#b3121d;--sd:#141414}
+:root[data-theme=dark]{--bg:#0e0e0e;--ink:#f1f1f1;--mut:#b3b3b3;--soft:#1a1a1a;--line:#303030;--card:#151515;--td:#3ccf7a;--sd:#f1f1f1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-theme=dark]){--bg:#0e0e0e;--ink:#f1f1f1;--mut:#b3b3b3;--soft:#1a1a1a;--line:#303030;--card:#151515;--td:#3ccf7a}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -24,6 +29,11 @@ a{color:var(--td)}
 .lang-switch{display:inline-flex;align-items:center;gap:6px}
 .lang-switch select{border:1px solid #dadada;border-radius:999px;background:#fff;color:#141414;padding:7px 30px 7px 10px;min-height:38px;font-size:14px;cursor:pointer}
 .lang-switch select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:root[data-theme=dark] .lang-switch select{background:#1a1a1a;border-color:#3a3a3a;color:#f1f1f1}
+.theme-toggle{width:38px;height:38px;border:1px solid rgba(255,255,255,.24);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.theme-toggle svg.i{width:20px;height:20px}
+.theme-toggle:hover{background:rgba(255,255,255,.22)}
+:root[data-theme=dark] .theme-toggle{border-color:#4a4a4a;background:#252525}
 svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.25em}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -134,7 +144,7 @@ footer{background:#0b0b0b;color:#bdbdbd;padding:22px 16px;font-size:13px;text-al
   <header class="hnav"><div class="in">
     <a class="brand" href="#"><b>س</b>سوگنا</a>
     <nav aria-label="أقسام الصفحة"><button data-act="scrollto" data-to="ways">طرق البيع</button><button data-act="scrollto" data-to="cats">الأصناف</button><button data-act="scrollto" data-to="regs">المحافظات</button><button data-act="scrollto" data-to="how">شلون يشتغل</button></nav>
-    <div class="hb"><label class="lang-switch"><select class="js-lang" aria-label="اختيار اللغة"><option value="ar">العربية</option><option value="ku">کوردی</option><option value="en">English</option></select></label><button class="btn sm dk" data-act="go" data-to="merchant">دخول التاجر</button><button class="btn sm s" data-act="go" data-to="customer">تسوّق الآن</button></div>
+    <div class="hb"><label class="lang-switch"><select class="js-lang" aria-label="اختيار اللغة"><option value="ar">العربية</option><option value="ku">کوردی</option><option value="en">English</option></select></label><button class="theme-toggle" type="button" data-act="theme" aria-label="تفعيل الوضع الداكن" title="تفعيل الوضع الداكن"></button><button class="btn sm dk" data-act="go" data-to="merchant">دخول التاجر</button><button class="btn sm s" data-act="go" data-to="customer">تسوّق الآن</button></div>
   </div></header>
   <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hero"><div class="in">
@@ -676,6 +686,23 @@ Object.assign(I18N.ku,{
  'شنو تبيع، شنو يميزك…':'چی دەفرۆشیت و چی فرۆشگاکەت جیاواز دەکاتەوە؟',
  'لازم تبدأ بـ https://':'دەبێت بە https:// دەست پێ بکات','خريطة':'نەخشە'
 });
+function applyTheme(theme){
+ const next=theme==='dark'?'dark':'light';
+ document.documentElement.dataset.theme=next;
+ try{localStorage.setItem('sougna_theme',next)}catch{}
+ const dark=next==='dark';
+ $$('.theme-toggle').forEach(b=>{
+  b.innerHTML=ico(dark?'sun':'moon');
+  const label=dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';
+  b.setAttribute('aria-label',label);
+  b.setAttribute('title',label);
+  b.setAttribute('aria-pressed',dark?'true':'false');
+ });
+ const meta=$('meta[name="theme-color"]');
+ if(meta)meta.setAttribute('content',dark?'#0e0e0e':'#d71f2b');
+}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}
+
 let LANG=localStorage.getItem('sougna_lang')||'ar';
 const originalText=new WeakMap();
 const tr=(text)=>{
@@ -760,6 +787,8 @@ tag:'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
 send:'<path d="M20 4L3 11l7 3 3 7z"/>',
 img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',
 swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+moon:'<path d="M20 15a8 8 0 01-11-11 9 9 0 1011 11z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>',
 list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
 home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/>',
 eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -916,7 +945,7 @@ function topbar(r){
   <a class="brand" href="#" style="color:#fff;text-decoration:none"><b>س</b>سوگنا</a>
   <span class="role">${r==='m'?'واجهة التاجر':'واجهة الزبون'}</span>
   ${r==='c'&&st.me?`<label class="search">${ico('search')}<input id="cq" type="search" placeholder="دوّر: ملابس، مكينة حلاقة، ثلاجة…" aria-label="بحث" autocomplete="off"></label>`:''}
-  <div class="who"><label class="lang-switch"><select class="js-lang" aria-label="اختيار اللغة"><option value="ar">العربية</option><option value="ku">کوردی</option><option value="en">English</option></select></label>${name?`<span>${ico(r==='m'?'store':'user')} ${esc(name)}</span>`:''}<button class="btn sm" data-act="go" data-to="">${ico('swap')} تبديل الواجهة</button></div>
+  <div class="who"><label class="lang-switch"><select class="js-lang" aria-label="اختيار اللغة"><option value="ar">العربية</option><option value="ku">کوردی</option><option value="en">English</option></select></label><button class="theme-toggle" type="button" data-act="theme" aria-label="تفعيل الوضع الداكن" title="تفعيل الوضع الداكن"></button>${name?`<span>${ico(r==='m'?'store':'user')} ${esc(name)}</span>`:''}<button class="btn sm" data-act="go" data-to="">${ico('swap')} تبديل الواجهة</button></div>
  </div></header>${MODE==='local'?`<div class="note" style="border-radius:0;text-align:center">وضع المعاينة: البيانات محفوظة على هذا الجهاز بس. افتح التطبيق من رابطه بـ Claude حتى يشوف كل التجار والزبائن نفس البيانات.</div>`:''}`;
 }
 const LIVE={};
@@ -1336,6 +1365,7 @@ function askConfirm(t,fn){confirmFn=fn;openSheet(`<div class="form-sh"><h2 style
 /* ---------- events ---------- */
 const ACT={
  go:d=>{location.hash=d.to||'';if(!d.to)window.scrollTo(0,0)},
+ theme:()=>toggleTheme(),
  close:()=>closeSheet(),
  yes:()=>{const f=confirmFn;confirmFn=null;closeSheet();f&&f()},
  mtab:d=>{st.m.tab=d.t;st.chat=null;st.draft='';render();window.scrollTo(0,0)},
@@ -1421,6 +1451,7 @@ function sampleShops(){
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(console.warn);
 }
+applyTheme(document.documentElement.dataset.theme||'light');
 applyLanguage();
 boot();
 }

@@ -1,4 +1,4 @@
-const CACHE = 'sougna-v2';
+const CACHE = 'sougna-v3';
 const ASSETS = [
   './',
   './سوگنا.html',
